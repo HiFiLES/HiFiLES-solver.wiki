@@ -29,4 +29,4 @@
 * [License]
 * [Contact]
 * [Release Notes]
-    * [Developers Version 0.1]
+    * [Developers Version 0.1](https://github.com/HiFiLES/HiFiLES-solver/wiki/Developers-Version-0.1)

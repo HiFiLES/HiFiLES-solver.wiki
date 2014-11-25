@@ -1,10 +1,16 @@
 * [Home](https://github.com/HiFiLES/HiFiLES-solver/wiki/Home)
-
 * [Quick Start](https://github.com/HiFiLES/HiFiLES-solver/wiki/Quick-Start)
-    
     * [User Docs]
     * [Download]
     * [Installation]
         * [Linux]
         * [Windows]
         * [Mac OS]
+    * [Input Files]
+    * [Execution]
+    * [Postprocessing]
+* [User Tutorials]
+* [Developer Docs]
+    * [Code Structure]
+* [License]
+* [Contact]

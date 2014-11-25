@@ -1,6 +1,7 @@
 * [Home](https://github.com/HiFiLES/HiFiLES-solver/wiki/Home)
 * [Quick Start](https://github.com/HiFiLES/HiFiLES-solver/wiki/Quick-Start)
     * [User Docs]
+        * [Warnings]
     * [Download]
     * [Installation]
         * [Linux]
@@ -10,6 +11,15 @@
     * [Execution]
     * [Postprocessing]
 * [User Tutorials]
+    * [Meshing for HiFiLES]
+    * [(2D) Flat Plate]
+        * [Laminar]
+        * [Turbulent]
+        * [Local Time-stepping]
+    * [(2D) Laminar Circular Cylinder]
+    * [(2D) SD7003 airfoil, 4° AoA, Re = 22,000]
+    * [(3D) SD7003 wing section, 4° AoA, Re = 10,000]
+    * [(3D) Taylor-Green Vortex, Re = 1,600]
 * [Developer Docs]
     * [Code Structure]
 * [License]

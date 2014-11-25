@@ -3,7 +3,7 @@
     * [User Docs]
         * [Warnings]
     * [Download]
-    * [Installation]
+    * [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation)
         * [Linux]
         * [Windows]
         * [Mac OS]

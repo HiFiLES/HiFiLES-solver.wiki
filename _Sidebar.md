@@ -1,1 +1,1 @@
-test
+[Quick Start](https://github.com/HiFiLES/HiFiLES-solver/wiki/Quick-Start)

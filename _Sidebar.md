@@ -6,7 +6,7 @@
         * [Linux]
         * [Windows]
         * [Mac OS]
-    * [Input File]
+    * [Input File](https://github.com/HiFiLES/HiFiLES-solver/wiki/Input-File)
     * [Execution]
         * [Single CPU/GPU]
         * [Multiple CPUs/GPUs]

@@ -1,7 +1,6 @@
 * [Home](https://github.com/HiFiLES/HiFiLES-solver/wiki/Home)
-* [Quick Start](https://github.com/HiFiLES/HiFiLES-solver/wiki/Quick-Start)
-    * [User Docs]
-        * [Warnings]
+* [User Docs]
+    * [Warnings]
     * [Download]
     * [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation)
         * [Linux]

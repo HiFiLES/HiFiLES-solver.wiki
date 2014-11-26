@@ -1,5 +1,5 @@
 * [Home](https://github.com/HiFiLES/HiFiLES-solver/wiki/Home)
-* [User Docs]
+* User Docs
     * [Warnings](https://github.com/HiFiLES/HiFiLES-solver/wiki/Warnings)
     * [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation)
     * [Input File](https://github.com/HiFiLES/HiFiLES-solver/wiki/Input-File)

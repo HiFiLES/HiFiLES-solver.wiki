@@ -1,3 +1,4 @@
+# Input File Parameter Definitions
 The input file controls all operations performed by HiFiLES.  Below is a (hopefully) comprehensive list of all inputs available for use in the code.
 
 ***
@@ -201,8 +202,12 @@ The following initial conditions are utilized only for viscous flows:
 
 ***
 
+## Shock Capturing Options
+[put here]
+
+***
+
 ## Mesh Deformation Options
-// 0: Static Mesh, 1: Linear-Elastic Deformation, 2: Rigid Movement, 3: Sin/Cos Perturbations (Test Case), 4: Blending Functions
 * motion_flag: Are we running a moving-mesh case? If so, what method?
  + 0 | No motion [default]
  + 1 | Linear-elasticity method
@@ -214,39 +219,35 @@ The following initial conditions are utilized only for viscous flows:
  + 1 | Yes
 + n_deform_iters: For linear elasticity method, number of iterations to perform during each time-step's deformation process
  + 1 by default
-* mesh_output_freq                  // Frequency to output mesh to file (-1: use plot_freq)
-9999999
-mesh_output_format                 // 0: Gambit, 1: Gmsh (but, Gambit not working yet)
-1
-blend_dist
-3
-// moving_boundaries: Control motion for linear-elastic deformation
-// <n_moving_bnds>
-//   <bnd name 1> <motion type 1> <motion params 1>
-//   <bnd name 2> <motion type 2> <motion params 2>
-// boundary name: name (in mesh file) of moving boundary
-// motion type:                motion params:
-//   0: constant velocity        [vx,vy,vz] 
-//   1: oscillatory motion       [Ax,Ay,Az,Atheta,Wx,Wy,Wz,Wtheta]
-//                               (x = Ax*sin(2*pi*Wx*t), y = ...)
-moving_boundaries
-1
-Slip_Wall  1    -2 2 0 0  2 2 0 0
+* mesh_output_freq: Frequency at which to output mesh to file (-1: use plot_freq)
+ + -1 | Use plot_freq
+ + No output by default
+* mesh_output_format: Format for mesh file output
+ + 0 | Gambit [not implemented yet]
+ + 1 | Gmsh [default]
+* blend_dist: Distance over which to blend motion for blending method
+* moving_boundaries: Control periodic motion of multiple boundaries (see below)
+
+Format of moving_boundaries parameter:
+_{n_moving_bnds}_  
+  _{bnd name 1} {motion type 1} {motion params 1}_  
+  _{bnd name 2} {motion type 2} {motion params 2}_  
+  _...etc._  
+Boundary name: name (in mesh file) of moving boundary  
+Motion type:                motion params:
+* 0: Constant velocity        [x-velocity,y-velocity,z-velocity] 
+* 1: Periodic motion          [Ax,Ay,Az,Atheta,Wx,Wy,Wz,Wtheta]
+ + (x = Ax*sin(2*pi*Wx*t), y = Ay*sin(2*pi*Wy*t), z = ...)
+
+For Example:  
+_Slip_Wall  1    -2 2 0 0  2 2 0 0_
 
 
----------------------------
-Wave Equation parameters
----------------------------
-wave_speed_x
-1.
-wave_speed_y
-0.
-wave_speed_z
-0.
-lambda                            // 1: upwind
-1
-
-
-***
-
-*work in progress*
+### Wave Equation parameters
+**For Advection/Diffusion Equation Only**
+* wave_speed_x
+* wave_speed_y
+* wave_speed_z
+* lambda: Flux parameter, in range [0,1]
+ + 0 = central
+ + 1 = upwind

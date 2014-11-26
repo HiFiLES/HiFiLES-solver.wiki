@@ -8,7 +8,7 @@ The Taylor-Green Vortex is a 3D turbulent flow benchmark case. It is particularl
     * dz_cyclic=2*pi (triply periodic boundaries)
     * n_diagnostic_fields="2 vorticity q_criterion" (to see the turbulent flow structures)
     * monitor_integrals_freq=100 (write integrated quantities every 100 timesteps)
-    * n_integral_quantities="1 kinetic energy" (write integrated kinetic energy to history file)
+    * n_integral_quantities="2 kineticenergy vorticity" (write integrated kinetic energy and vorticity to history file)
     * Mach_free_stream=0.08
     * Re_free_stream=1600
     * L_free_stream=1
@@ -24,4 +24,4 @@ Set all the nx_, my_, mz_ and u_, v_, w_ parameters to 0.
 
 To run the case you will need (preferably) at least 8 processors.
 
-The results can be post-processed using the script plotstats.py (NEEDS TO BE FIXED).
+The results can be post-processed using the script plotstats.py. This will plot the integrated kinetic energy as tke.pdf. It will also plot the dissipation rate computed 2 ways: as the negative time derivative of integrated kinetic energy, and as a function of integrated vorticity. The dissipation rates are compared to DNS and DG results by Beck and Gassner (2012) and Chapelier et al (2012).

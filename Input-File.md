@@ -209,8 +209,16 @@ The following initial conditions are utilized only for viscous flows:
 
 ***
 
-## Shock Capturing Options
-[put here]
+## Shock Capturing / Filtering Options
+* artif_only: To run inviscid case with artificial viscosity (mu = 0), set this to 1 - don't use it for concentration method
+* artif_type: Type of artificial viscosity
+ + 0 | Persson's method
+ + 1 | Concentration method
+* ArtifOn: Turn artificial viscosity on/off
+ + 0 [off] by default
+* epsilon0
+* s0: Sensor threshold value (values of sensor > s0 will be filtered) (typically of order 1)
+* kappa
 
 ***
 

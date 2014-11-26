@@ -7,7 +7,7 @@
         * [Linux]
         * [Windows]
         * [Mac OS]
-    * [Input Files]
+    * [Input File]
     * [Execution]
         * [Single CPU/GPU]
         * [Multiple CPUs/GPUs]

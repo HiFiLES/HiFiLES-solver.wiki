@@ -16,4 +16,4 @@ Residuals, integrated forces, lift/drag coefficients and compute time are writte
 
 PRESSURE AND FRICTION COEFFICIENTS
 
-Coefficients of pressure and friction are written to a series of files named 'cp_"<"N>_p<P>.dat' in the subdirectory 'force_files' (created by the code). Here, <N> stands for the timestep and <P> is the partition. Each file is a list of the coefficients at each position along the x axis. In 3D only the x position is given but in future the y position will also be given. Note that the code assumes that the x axis is aligned with the flow direction.
+Coefficients of pressure and friction are written to a series of files named 'cp_<N>_p<P>.dat' in the subdirectory 'force_files' (created by the code). Here, <N> stands for the timestep and <P> is the partition. Each file is a list of the coefficients at each position along the x axis. In 3D only the x position is given but in future the y position will also be given. Note that the code assumes that the x axis is aligned with the flow direction.

@@ -16,7 +16,7 @@
     * [(2D) SD7003 airfoil, 4° AoA, Re = 22,000]
     * [(3D) Method of Manufactured Solutions]
     * [(3D) SD7003 wing section, 4° AoA, Re = 10,000]
-    * [(3D) Taylor-Green Vortex, Re = 1,600]
+    * [(3D) Taylor-Green Vortex, Re = 1,600](https://github.com/HiFiLES/HiFiLES-solver/wiki/Taylor-Green-Vortex)
 * [Developer Docs]
     * [Code Structure]
 * [License]

@@ -4,8 +4,6 @@
     * [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation)
     * [Input File](https://github.com/HiFiLES/HiFiLES-solver/wiki/Input-File)
     * [Execution]
-        * [Single CPU/GPU]
-        * [Multiple CPUs/GPUs]
     * [Postprocessing](https://github.com/HiFiLES/HiFiLES-solver/wiki/Postprocessing)
 * [User Tutorials]
     * [Meshing for HiFiLES]

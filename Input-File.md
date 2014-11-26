@@ -78,58 +78,66 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
  + 1 | L1 norm
  + 2 | L2 norm [default]
 
----------------------------
-Element parameters
----------------------------
-upts_type_tri
-0
-fpts_type_tri
-0
-vcjh_scheme_tri
-1
-c_tri
-0.0
-sparse_tri
-0
-upts_type_quad
-0
-vcjh_scheme_quad
-0
-eta_quad
-0.0
-sparse_quad
-0
-upts_type_hexa
-0
-vcjh_scheme_hexa
-0
-eta_hexa
-0.
-sparse_hexa
-0
-upts_type_tet
-1
-fpts_type_tet
-0
-vcjh_scheme_tet
-0
-eta_tet
-0.0
-sparse_tet
-0
-upts_type_pri_tri
-0
-upts_type_pri_1d
-0
-vcjh_scheme_pri_1d
-0
-eta_pri
-0.0
-sparse_pri
-0
-------------------------------------
-Fluid Parameters
-------------------------------------
+***
+## Element Parameters
+* upts_type_tri: Solution points type for triangles
+ + 0
+* fpts_type_tri: Flux points type for triangles
+ + 0
+* vcjh_scheme_tri:
+ + 0 | use value of 'c' specified by user
+ + 1 | 'DG'-like scheme (c = 0)
+ + 2 | 'SD'-like scheme
+ + 3 | Huyhn scheme
+ + 4 | c+ scheme
+* c_tri: Value of 'c' parameter [for vcjh_scheme_tri = 0]
+ + 0.0
+* sparse_tri: Use sparse BLAS routines?
+ + 0 | Dense BLAS [default]
+ + 1 | Sparse BLAS
+* upts_type_quad: Solution points type for quadrilaterals
+ + 0
+* vcjh_scheme_quad: Flux points type for quadrilaterals
+ + 0
+* eta_quad
+ + 0.0
+* sparse_quad
+ + 0 | Dense BLAS [default]
+ + 1 | Sparse BLAS
+* upts_type_hexa
+ + 0
+* vcjh_scheme_hexa
+ + 0
+* eta_hexa
+ + 0.
+* sparse_hexa
+ + 0
+* upts_type_tet
+ + 1
+* fpts_type_tet
+ + 0
+* vcjh_scheme_tet
+ + 0
+* eta_tet
+ + 0.0
+* sparse_tet
+ + 0 | Dense BLAS [default]
+ + 1 | Sparse BLAS
+* upts_type_pri_tri
+ + 0
+* upts_type_pri_1d
+ + 0
+* vcjh_scheme_pri_1d
+ + 0
+* eta_pri
+ + 0.0
+* sparse_pri
+ + 0 | Dense BLAS [default]
+ + 1 | Sparse BLAS
+
+***
+
+## Fluid Parameters
 * gamma: Ratio of specific heats
  + 1.4 by default
 * prandtl: Prandtl number
@@ -149,11 +157,11 @@ Fluid Parameters
 ***
 
 ### Boundary conditions
-**Viscous Boundary Conditions**
+**Viscous Boundary Conditions - Used only for viscous cases**
 * Mach_free_stream: Mach number of free-stream flow
-* nx_free_stream: x-component of free-stream flow
-* ny_free_stream: y-component of free-stream flow
-* nz_free_stream: z-component of free-stream flow
+* nx_free_stream: normalized x-component of free-stream flow [unit normal component]
+* ny_free_stream: normalized y-component of free-stream flow
+* nz_free_stream: normalized z-component of free-stream flow
 * Re_free_stream: Reynolds number of free-stream flow
 * L_free_stream : Reference length corresponding to the chosen Re (i.e. chord length of airfoil)
  + 1 by default
@@ -167,22 +175,12 @@ Fluid Parameters
 * ny_wall: For moving wall [don't use this]
 * nz_wall: For moving wall [don't use this]
 
------------
-Inviscid
------------
-
-17.857142857142854098
-* rho_bound 
-1.
-* u_bound  
-1.0
-* v_bound 
-0.0
-* w_bound 
-0.0
-* p_bound 
-17.857142857142854098
-
+**Inviscid Boundary Conditions - Used only for inviscid cases**
+* rho_bound: Density of free-stream
+* u_bound: x-component of velocity
+* v_bound: y-component of velocity
+* w_bound: z-component of velocity
+* p_bound: Pressure of free-stream
 
 ## Initial Conditions
 **These are set equal to the prescribed boundary conditions by default**
@@ -201,17 +199,22 @@ The following initial conditions are utilized only for viscous flows:
 * Re_c_ic: Reynolds number initial condition
 * T_c_ic:  Initial condition on temperature
 
-----------------------------------
-Mesh Deformation Options
-----------------------------------
+***
+
+## Mesh Deformation Options
 // 0: Static Mesh, 1: Linear-Elastic Deformation, 2: Rigid Movement, 3: Sin/Cos Perturbations (Test Case), 4: Blending Functions
-motion_flag
-1
-GCL_flag                          // 0: No GCL  1: Solve GCL
-0
-n_deform_iters                    // number of steps to perform during each deform process
-1
-mesh_output_freq                  // Frequency to output mesh to file (-1: use plot_freq)
+* motion_flag: Are we running a moving-mesh case? If so, what method?
+ + 0 | No motion [default]
+ + 1 | Linear-elasticity method
+ + 2 | Rigid movement
+ + 3 | Sin/Cos perturbations test case (see Persson, DG on deforming domains)
+ + 4 | Blending functions
+* GCL_flag: Solve the Geometric Conservation Law? [not working yet]
+ + 0 | No [default]
+ + 1 | Yes
++ n_deform_iters: For linear elasticity method, number of iterations to perform during each time-step's deformation process
+ + 1 by default
+* mesh_output_freq                  // Frequency to output mesh to file (-1: use plot_freq)
 9999999
 mesh_output_format                 // 0: Gambit, 1: Gmsh (but, Gambit not working yet)
 1

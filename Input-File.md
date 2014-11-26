@@ -58,40 +58,26 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
 * write_type: File type for solution data output
  + 0 | Paraview .vtu (VTK Unstructured) type (0) [default]
  + 1 | Tecplot
+* n_diagnostic_fields: Number of additional calculated fields to output, followed by the names of the fields
+ + Example: 6 u v w energy pressure mach
+ + Available fields: u v w energy pressure mach vorticity q_criterion u_average v_average w_average sensor epsion
+* inters_cub_order: Order of cubature (quadrature) rule for integrating fields (i.e., pressure & viscous forces) over element interfaces (surfaces)
+* volume_cub_order: Order of cubature (quadrature) rule for integrating fields over element volumes
+* plot_freq: Frequency (in iterations) at which to output the solution
+* restart_dump_freq: Frequency at which to output a restart file
+* monitor_integrals_freq: Frequency at which to calculate all requested integral quantities
+* monitor_res_freq: Frequency at which the residual is computed & output to the terminal
+* monitor_cp_freq: Frequency at which the Cp on wall boundaries is output to a file
+ + 0 | No output [default]
+* res_norm_type: Norm to use on the residual
+ + 0 | Infinity norm
+ + 1 | L1 norm
+ + 2 | L2 norm [default]
+* error_norm_type: Norm to use on error (test cases with analytical solution)
+ + 0 | Infinity norm
+ + 1 | L1 norm
+ + 2 | L2 norm [default]
 
-n_diagnostic_fields
-0
-inters_cub_order                  // Order of cubature rule for integrating over element interfaces
-3
-volume_cub_order                  // Order of cubature rule for integrating over element volumes
-3
-plot_freq
-10
-restart_dump_freq
-10000
-monitor_integrals_freq
-0
-monitor_res_freq
-10
-monitor_cp_freq                   // specify output frequency of file containing cp point values on surface. 0: no output.
-100
-res_norm_type                     // 0:infinity norm, 1:L1 norm, 2:L2 norm
-2
-error_norm_type                   // 0:infinity norm, 1:L1 norm, 2:L2 norm
-2
-res_norm_field                    // Density
-0
----------------------------
-Wave Equation parameters
----------------------------
-wave_speed_x
-1.
-wave_speed_y
-0.
-wave_speed_z
-0.
-lambda                            // 1: upwind
-1
 ---------------------------
 Element parameters
 ---------------------------
@@ -144,85 +130,77 @@ sparse_pri
 ------------------------------------
 Fluid Parameters
 ------------------------------------
-gamma
-1.4
-prandtl 
-0.72
-S_gas
-120.
-T_gas
-291.15
-R_gas
-286.9
-mu_gas
-1.827E-05
------------------------------------
-Boundary conditions
------------------------------------
----------
-Viscous
----------
-fix_vis                               // 0: Sutherland's law, 1: Constant viscosity
-0.
-Mach_free_stream 
-0.2
-nx_free_stream 
-1.
-ny_free_stream 
-0.
-nz_free_stream
-0.
-Re_free_stream 
-20.
-L_free_stream 
-1.
-T_free_stream 
-300 
-Mach_wall 
-0.0
-nx_wall
-1.
-ny_wall
-0.
-nz_wall 
-0.
-T_wall    
-300
-Mach_c_ic
-0.2
-nx_c_ic
-1.
-ny_c_ic 
-0.
-nz_c_ic
-0.
-Re_c_ic
-20
-T_c_ic
-300
+* gamma: Ratio of specific heats
+ + 1.4 by default
+* prandtl: Prandtl number
+ + 0.72 by defult
+* R_gas: Ideal gas constant (J/kg-K)
+ + 286.9 by default
+* mu_gas: Dynamic viscosity (kg/m-s)
+ + 1.827E-05 by default
+* S_gas: "S" from Sutherland's Law for viscosity
+ + 120 by defult
+* T_gas: Temperature of the gas for Sutherland's Law (Kelvin)
+ + 291.15 by default
+* fix_vis                               // 0: Sutherland's law, 1: Constant viscosity
+ + 0 | Sutherland's Law [default]
+ + 1 | Constant viscosity
+
+***
+
+### Boundary conditions
+**Viscous Boundary Conditions**
+* Mach_free_stream: Mach number of free-stream flow
+* nx_free_stream: x-component of free-stream flow
+* ny_free_stream: y-component of free-stream flow
+* nz_free_stream: z-component of free-stream flow
+* Re_free_stream: Reynolds number of free-stream flow
+* L_free_stream : Reference length corresponding to the chosen Re (i.e. chord length of airfoil)
+ + 1 by default
+* T_free_stream: Temperature of free-stream flow (Kelvin)
+ + 300 by default
+* T_wall: Temperature of isothermal wall
+ + 300 by default
+* Mach_wall: For moving wall, to calculate velocity magnitude of wall motion [don't use this]
+ + 0.0 by default
+* nx_wall: For moving wall [don't use this]
+* ny_wall: For moving wall [don't use this]
+* nz_wall: For moving wall [don't use this]
+
 -----------
 Inviscid
 -----------
-rho_c_ic
-1.0
-u_c_ic
-1.0
-v_c_ic
-0.0
-w_c_ic
-0.0
-p_c_ic
+
 17.857142857142854098
-rho_bound 
+* rho_bound 
 1.
-u_bound  
+* u_bound  
 1.0
-v_bound 
+* v_bound 
 0.0
-w_bound 
+* w_bound 
 0.0
-p_bound 
+* p_bound 
 17.857142857142854098
+
+
+## Initial Conditions
+**These are set equal to the prescribed boundary conditions by default**
+These initial conditions are used only for inviscid flows:
+* rho_c_ic Initial condition on density
+* u_c_ic Initial condition on x-velocity
+* v_c_ic Initial condition on y-velocity
+* w_c_ic Initial condition on z-velocity
+* p_c_ic: Initial condition on pressure
+
+The following initial conditions are utilized only for viscous flows:
+* Mach_c_ic: Initial Mach number of fluid
+* nx_c_ic: Initial x-component of fluid motion
+* ny_c_ic: Initial y-component of fluid motion
+* nz_c_ic: Initial z-component of fluid motion
+* Re_c_ic: Reynolds number initial condition
+* T_c_ic:  Initial condition on temperature
+
 ----------------------------------
 Mesh Deformation Options
 ----------------------------------
@@ -251,5 +229,21 @@ blend_dist
 moving_boundaries
 1
 Slip_Wall  1    -2 2 0 0  2 2 0 0
+
+
+---------------------------
+Wave Equation parameters
+---------------------------
+wave_speed_x
+1.
+wave_speed_y
+0.
+wave_speed_z
+0.
+lambda                            // 1: upwind
+1
+
+
+***
 
 *work in progress*

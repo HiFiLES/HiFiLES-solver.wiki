@@ -1,11 +1,7 @@
 * [Home](https://github.com/HiFiLES/HiFiLES-solver/wiki/Home)
 * [User Docs]
     * [Warnings](https://github.com/HiFiLES/HiFiLES-solver/wiki/Warnings)
-    * [Download]
     * [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation)
-        * [Linux]
-        * [Windows]
-        * [Mac OS]
     * [Input File](https://github.com/HiFiLES/HiFiLES-solver/wiki/Input-File)
     * [Execution]
         * [Single CPU/GPU]

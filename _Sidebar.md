@@ -10,7 +10,7 @@
     * [Execution]
         * [Single CPU/GPU]
         * [Multiple CPUs/GPUs]
-    * [Postprocessing]
+    * [Postprocessing](https://github.com/HiFiLES/HiFiLES-solver/wiki/Postprocessing)
 * [User Tutorials]
     * [Meshing for HiFiLES]
     * [(2D) Flat Plate]

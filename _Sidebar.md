@@ -27,5 +27,5 @@
     * [Code Structure]
 * [License]
 * [Contact]
-* [Release Notes]
+* Release Notes
     * [Developers Version 0.1](https://github.com/HiFiLES/HiFiLES-solver/wiki/Developers-Version-0.1)

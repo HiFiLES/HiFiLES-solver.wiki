@@ -1,5 +1,5 @@
 # Input File Parameter Definitions
-The input file controls all operations performed by HiFiLES.  Below is a (hopefully) comprehensive list of all inputs available for use in the code.
+The input file controls all operations performed by HiFiLES.  Below is a [hopefully] comprehensive list of all inputs available for use in the code.
 
 ***
 
@@ -9,8 +9,8 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
  + 0 | Solve the full Euler/Navier-Stokes equations [default]
  + 1 | Solve the scalar advection/diffusion equation
 * viscous
- + 0 | Inviscid [Euler equations] (0) [default]
- + 1 | Viscous [Navier-Stokes equations] (1)
+ + 0 | Inviscid [Euler equations] [default]
+ + 1 | Viscous [Navier-Stokes equations]
 * riemann_solve_type: Inviscid Riemann solver to use at all element interface flux points
  + 0 | Scalar diffusion [Rusanov] [default]
  + 1 | Lax-Friedrich [for advection/diffusion only]
@@ -29,7 +29,7 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
  + 1 | Global minimum CFL-based time step
  + 2 | Local CFL-based time stepping
 * dt: Time step in non-dimensional units
-* n_steps: Number of time steps (iterations) to perform
+* n_steps: Number of time steps [iterations] to perform
 * adv_type: Time integration method
  + 0 | Forward Euler
  + 3 | Low-Storage 4th-order 5-stage Runge-Kutta
@@ -38,12 +38,16 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
 * pen_fact: Penalty factor for LDG flux
  + 0.5 by default
 
+***
+
 ### Restart Options
 * restart_flag: Start from a restart file or no?
  + 0 | No [default]
  + 1 | Yes
 * restart_iter: Iteration number to restart from (must match number in restart file name)
 * n_restart_files: Number of restart files make up the case we are restarting (corresponds to the number of processors used when the restart file was made)
+
+***
 
 ### Mesh Options
 * mesh_file: Name of the mesh file to use
@@ -54,10 +58,12 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
 * dz_cyclic: Length (in z-direction) of periodic domain
  + Infinity by default [not a periodic domain]
 
+***
+
 ### Data Output Options
 * p_res: Plotting resolution, number of "plot points" per direction in each cell
 * write_type: File type for solution data output
- + 0 | Paraview .vtu (VTK Unstructured) type (0) [default]
+ + 0 | Paraview .vtu (VTK Unstructured) type [default]
  + 1 | Tecplot
 * n_diagnostic_fields: Number of additional calculated fields to output, followed by the names of the fields
  + Example: 6 u v w energy pressure mach
@@ -80,6 +86,7 @@ The input file controls all operations performed by HiFiLES.  Below is a (hopefu
  + 2 | L2 norm [default]
 
 ***
+
 ## Element Parameters
 * upts_type_tri: Solution points type for triangles
  + 0

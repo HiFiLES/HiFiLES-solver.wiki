@@ -6,7 +6,7 @@
     * [Execution](https://github.com/HiFiLES/HiFiLES-solver/wiki/Execution)
     * [Postprocessing](https://github.com/HiFiLES/HiFiLES-solver/wiki/Postprocessing)
 * User Tutorials
-    * [Meshing for HiFiLES]
+    * [Meshing for HiFiLES](https://github.com/HiFiLES/HiFiLES-solver/wiki/Meshing-for-HiFiLES)
     * [(2D) Flat Plate]
         * [Laminar]
         * [Turbulent]

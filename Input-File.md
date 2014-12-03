@@ -60,6 +60,30 @@ The input file controls all operations performed by HiFiLES.  Below is a [hopefu
 
 ***
 
+### LES Options
+* LES: use a subgrid model or no?
+ + 0 | No [default]
+ + 1 | Yes
+* filter_type: when using an SGS model based on filtering, choose the filter type.
+ + 0 | Vasilyev high-order commuting filter (available for quad/hex elements only)
+ + 1 | Discrete Gaussian (available for quad, hex and tri elements only)
+ + 2 | Modal Vandermonde (available for all element types except prisms)
+ + default | if nothing specified, a simple element-average filter is used
+* filter_ratio: specify the ratio of filter width over element size. Enter any positive real.
+* SGS model: specify the SGS model.
+ + 0 | Smagorinsky
+ + 1 | Wall Adapting Local Eddy Viscosity (WALE)
+ + 2 | WALE + Similarity Mixed (WSM)
+ + 3 | Spectral Vanishing Viscosity (SVV): simply filters the solution
+ + 4 | Bardina Similarity
+* wall_model: specify the near-wall model.
+ + 0 | no model [default]
+ + 1 | Werner-Wengle model
+ + 2 | Breuer-Rodi 3-layer model
+* wall_layer_thickness: specify the distance from a no-slip surface within which the wall model is applied. Enter any positive real.
+
+***
+
 ### Data Output Options
 * p_res: Plotting resolution, number of "plot points" per direction in each cell
 * write_type: File type for solution data output

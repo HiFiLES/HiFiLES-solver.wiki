@@ -26,8 +26,8 @@ The input file controls all operations performed by HiFiLES.  Below is a [hopefu
 * order: Order of basis polynomials
 * dt_type: Which type of time-advancement
  + 0 | Constant, user-supplied step size [default]
- + 1 | Global minimum CFL-based time step
- + 2 | Local CFL-based time stepping
+ + 1 | Global minimum CFL-based time step (Must specify CFL)
+ + 2 | Element-local CFL-based time stepping (Must specify CFL)
 * dt: Time step in non-dimensional units
 * n_steps: Number of time steps [iterations] to perform
 * adv_type: Time integration method

@@ -19,6 +19,7 @@
     * [(3D) Taylor-Green Vortex, Re = 1,600](https://github.com/HiFiLES/HiFiLES-solver/wiki/Taylor-Green-Vortex)
 * [Developer Docs]
     * [Code Structure]
+    * [Building and Running with Qt Creator](https://github.com/HiFiLES/HiFiLES-solver/wiki/Building-and-Running-with-Qt-Creator)
 * [License]
 * [Contact]
 * Release Notes

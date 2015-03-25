@@ -11,7 +11,7 @@ Assume the `HiFiLES` executable is in the directory `/EXEC_DIR`, and the input a
 `$ /EXEC_DIR/./HiFiLES /TESTCASE_DIR/input_file`
 
 ##Multiple CPUs/GPUs
-The compilation should be made with `MPI support` and, if using GPUs, with `CUDA support`. See the compilation instructions to learn more.
+The compilation should be made with `MPI support` and, if using GPUs, with `CUDA support`. See the [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation) instructions to learn more.
 
 ###In a personal computer
 `$ mpirun -n 8 /EXEC_DIR/./HiFiLES /TESTCASE_DIR/input_file`

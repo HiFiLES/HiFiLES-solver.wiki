@@ -16,4 +16,8 @@ Once the `configure_run.sh` shell script has been modified to suit your needs, u
 
 So long as you have Automake v1.11 or greater, the above procedure should work.  If you encounter problems, however, you can copy the supplied handwritten file `makefiles/Makefile` to the master directory and edit as required for your system. You will also need a file `makefile.in` tailored to your system - see the supplied examples in the `makefiles` subdirectory for guidance.
 
+Before running the code you also need to set the following environment variables in your .bashrc (or equivalent) file:
+export HIFILES_HOME=<path_to_HiFiLES_directory>
+export HIFILES_RUN=<path_to_HiFiLES_directory>/bin
+
 Thanks for building, and happy running!

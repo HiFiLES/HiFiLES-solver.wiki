@@ -3,7 +3,7 @@ The easiest way to add a file to the project is to leverage the current Automake
 To add file `newFile.cpp` and the corresponding `newInclude.h` file do the following:
 1. Place `newInclude.h` in the `include` folder
 
-2. Place `newFile.cpp` in the `src` folder and make sure that the 'newFile.cpp' file contains the statement  
+2. Place `newFile.cpp` in the `src` folder and make sure that the `newFile.cpp` file contains the statement  
 `#include "../include/newInclude.h"`
 
 3. Open the file `Makefile.am` in the `obj` folder

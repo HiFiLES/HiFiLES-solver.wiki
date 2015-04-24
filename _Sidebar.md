@@ -17,7 +17,7 @@
     * [(3D) Method of Manufactured Solutions]
     * [(3D) SD7003 wing section, 4° AoA, Re = 10,000]
     * [(3D) Taylor-Green Vortex, Re = 1,600](https://github.com/HiFiLES/HiFiLES-solver/wiki/Taylor-Green-Vortex)
-* [Developer Docs]
+* Developer Docs
     * [Code Structure]
     * [Building and Running with Qt Creator](https://github.com/HiFiLES/HiFiLES-solver/wiki/Building-and-Running-with-Qt-Creator)
     * [Adding files to the project](https://github.com/HiFiLES/HiFiLES-solver/wiki/Adding-Files-to-the-Project)

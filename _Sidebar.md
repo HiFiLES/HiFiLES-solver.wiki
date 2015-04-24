@@ -20,6 +20,7 @@
 * [Developer Docs]
     * [Code Structure]
     * [Building and Running with Qt Creator](https://github.com/HiFiLES/HiFiLES-solver/wiki/Building-and-Running-with-Qt-Creator)
+    * [Adding files to the project](https://github.com/HiFiLES/HiFiLES-solver/wiki/Adding-Files-to-the-Project)
 * [License]
 * [Contact]
 * Release Notes

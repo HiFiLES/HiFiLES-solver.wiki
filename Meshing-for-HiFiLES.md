@@ -55,8 +55,8 @@ The following file provides a quick tutorial on basic mesh generation for 2D mes
     Transfinite Line {5,6,7,8} = 20; // We want 40 points along each of these lines
     Transfinite Line {9,10} = 10;    // And 10 points along each of these lines
 
-    // Each region which to be independantly meshed must have a line loop
-    // Regions which will be mesh with Transfinite Surface must have 4 lines
+    // Each region which to be independently meshed must have a line loop
+    // Regions which will be meshed with Transfinite Surface must have 4 lines
     // and be labeled in CCW order, with the correct orientation of each edge
     Line Loop(1) = {1, 2, 3, 4, 7, 8}; // Exterior
     Line Loop(2) = {10, 8, -9, -5}; // RH side of quad region - note ordering
@@ -76,6 +76,8 @@ The following file provides a quick tutorial on basic mesh generation for 2D mes
 
     // Apply boundary conditions
     // Note: Can change names later at top of .msh file
+    // Each boundary in gmsh must be labeled differently
+    // rename the boundaries manually in the resulting .msh file
     Physical Line("Bottom") = {1};
     Physical Line("Right")  = {2};
     Physical Line("Top")    = {3};

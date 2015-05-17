@@ -92,7 +92,7 @@ The input file controls all operations performed by HiFiLES.  Below is a [hopefu
 * data_file_name: Prefix to use for all output files ["Mesh" by default]
 * n_diagnostic_fields: Number of additional calculated fields to output, followed by the names of the fields
  + Example: 6 u v w energy pressure mach
- + Available fields: u v w energy pressure mach vorticity q_criterion u_average v_average w_average sensor epsion
+ + Available fields: u v w energy pressure mach vorticity q_criterion u_average v_average w_average sensor epsilon
 * inters_cub_order: Order of cubature (quadrature) rule for integrating fields (i.e., pressure & viscous forces) over element interfaces (surfaces)
 * volume_cub_order: Order of cubature (quadrature) rule for integrating fields over element volumes
 * plot_freq: Frequency (in iterations) at which to output the solution

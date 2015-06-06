@@ -1,6 +1,14 @@
 # Input File Parameter Definitions
 The input file controls all operations performed by HiFiLES.  Below is a [hopefully] comprehensive list of all inputs available for use in the code.
 
+The general form for a parameter in the input file is:
+
+[parameter_name]  [parameter_value]
+
+If the parameter requires a set of values, the format is:
+
+[parameter_name] [# of values] [value1] [value2] ...
+
 ***
 
 ### Solver Parameters
@@ -217,6 +225,7 @@ The input file controls all operations performed by HiFiLES.  Below is a [hopefu
 
 ## Initial Conditions
 **These are set equal to the prescribed boundary conditions by default**
+
 These initial conditions are used only for inviscid flows:
 * rho_c_ic Initial condition on density
 * u_c_ic Initial condition on x-velocity

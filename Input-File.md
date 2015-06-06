@@ -3,11 +3,11 @@ The input file controls all operations performed by HiFiLES.  Below is a [hopefu
 
 The general form for a parameter in the input file is:
 
-[parameter_name]  [parameter_value]
+`parameter_name   parameter_value`
 
 If the parameter requires a set of values, the format is:
 
-[parameter_name] [# of values] [value1] [value2] ...
+`parameter_name  #_of_values   value1  value2 ...`
 
 ***
 

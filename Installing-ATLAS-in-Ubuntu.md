@@ -1,5 +1,6 @@
+Follow these steps line by line. The corresponding commands are shown below the comments.
 ```
-# To disable throttling
+# Disable throttling so ATLAS installation goes through
 apt-get install indicator-cpufreq
 indicator-cpufreq
 
@@ -14,25 +15,25 @@ mkdir ~/Desktop/ATLAS_Install
 cd ~/Desktop/ATLAS_Install
 tar xvfj ~/Desktop/atlas3.10.1.tar.bz2 
 
-# Create directory in which to install ATLAS; use this directory to not have to change makefile in sd++
+# Create directory in which to install ATLAS
 mkdir /usr/local/atlas
 
-# Configure ATLAS
+# Configure ATLAS from the directory in which you would like it installed
 cd /usr/local/atlas
 ~/Desktop/ATLAS_Install/ATLAS/./configure
 
 # If configured properly, it should say "DONE configure" at the end
 
-# build ATLAS (takes a while; about 5 minutes in Nikola)
+# build ATLAS (takes a while, about 5 minutes)
 make build
 
-# check that ATLAS gives correct answers (takes about 40 seconds in Nikola)
+# check that ATLAS gives correct answers (takes about 40 seconds)
 make check
 
-# check that ATLAS runs in parallel (takes about 40 seconds in Nikola)
+# check that ATLAS runs in parallel (takes about 40 seconds)
 make ptcheck
 
-# check speed (takes about 40 seconds in Nikola)
+# check speed (takes about 40 seconds)
 make time
 
 # copy libs to install dir

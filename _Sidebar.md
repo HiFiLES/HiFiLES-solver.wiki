@@ -2,6 +2,7 @@
 * User Docs
     * [Warnings](https://github.com/HiFiLES/HiFiLES-solver/wiki/Warnings)
     * [Installation](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installation)
+    * [Installing ATLAS in Ubuntu](https://github.com/HiFiLES/HiFiLES-solver/wiki/Installing-ATLAS-in-Ubuntu)
     * [Input File](https://github.com/HiFiLES/HiFiLES-solver/wiki/Input-File)
     * [Execution](https://github.com/HiFiLES/HiFiLES-solver/wiki/Execution)
     * [Postprocessing](https://github.com/HiFiLES/HiFiLES-solver/wiki/Postprocessing)

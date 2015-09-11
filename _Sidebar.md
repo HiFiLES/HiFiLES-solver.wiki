@@ -6,6 +6,7 @@
     * [Input File](https://github.com/HiFiLES/HiFiLES-solver/wiki/Input-File)
     * [Execution](https://github.com/HiFiLES/HiFiLES-solver/wiki/Execution)
     * [Postprocessing](https://github.com/HiFiLES/HiFiLES-solver/wiki/Postprocessing)
+    * [Non-dimensionalization](https://github.com/HiFiLES/HiFiLES-solver/wiki/Non-dimensionalization)
 * User Tutorials
     * [Meshing for HiFiLES](https://github.com/HiFiLES/HiFiLES-solver/wiki/Meshing-for-HiFiLES)
     * [(2D) Flat Plate]

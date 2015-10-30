@@ -49,7 +49,7 @@ To transform the non-dimensionalized length _dx_ of the mesh to real dimensions 
 
 ## Examples
 ### Example 1
-Suppose you want to simulate flow past a circular cylinder with diameter **dx** = 2 meters. However, in the mesh you have the diameter as **dx** = 0.1 . Then, set 
+Suppose you want to simulate flow past a circular cylinder with diameter **dx** = 2 meters. However, in the mesh you have the diameter as __dx__ = 0.1 . Then, set 
 L_free_stream = {**dx**} / {_dx_} = {2 meters} / {0.1} = 20 meters
 
 ### Example 2

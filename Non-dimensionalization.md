@@ -6,14 +6,14 @@ The following quantities are specified in the input file:
 * _dt_ -- time-step (non-dimensional)
 * _gamma_ -- ratio of specific heats of the fluid (non-dimensional)
 * _prandtl_ -- Prandtl number (non-dimensional)
-* S_gas -- Sutherland temperature from Sutherland's law (dimensional, should be consistent with T_gas)
-* T_gas -- temperature used in Sutherland's law (dimensional, should be consistent with S_gas)
-* R_gas -- gas constant (dimensional, should be consistent with T_gas and S_gas)
-* mu_gas -- dynamic viscosity (dimensional)
+* **S_gas** -- Sutherland temperature from Sutherland's law (dimensional, should be consistent with T_gas)
+* **T_gas** -- temperature used in Sutherland's law (dimensional, should be consistent with S_gas)
+* **R_gas** -- gas constant (dimensional, should be consistent with T_gas and S_gas)
+* **mu_gas** -- dynamic viscosity (dimensional)
 * _Mach_free_stream_ -- mach number (non-dimensional)
 * _Re_free_stream_ -- Reynolds number (non-dimensional)
-* L_free_stream -- reference length (dimensional)
-* T_free_stream -- temperature of the fluid in the free stream (dimensional)
+* **L_free_stream** -- reference length (dimensional)
+* **T_free_stream** -- temperature of the fluid in the free stream (dimensional)
 
 ## Non-dimensional computed quantities
 From these inputs, quantities are non-dimensionalized as follows:
